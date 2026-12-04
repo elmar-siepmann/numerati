@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linie L – Numerati</title>
+<style>
+:root { --rand: #e3e3e3; --grau: #666; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+       color: #222; background: #fafafa; line-height: 1.5; }
+header { background: #222; color: #fff; padding: 14px 20px; display: flex;
+         align-items: center; gap: 14px; flex-wrap: wrap; }
+header a { color: #fff; text-decoration: none; }
+header .titel { font-size: 1.35rem; font-weight: 700; }
+header .lehrer { background: #c62828; border-radius: 4px; padding: 2px 8px; font-size: .85rem; }
+main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { margin: .2em 0 .1em; }
+h2 { margin-top: 1.6em; }
+.badge { display: inline-block; min-width: 2.1em; padding: 2px 7px; border-radius: 6px;
+         color: #fff; font-weight: 700; text-align: center; }
+.plan { position: relative; border: 1px solid var(--rand); background: #fff;
+        overflow: auto; max-height: 82vh; }
+.plan-innen { position: relative; width: 100%; }
+.plan-innen img { display: block; width: 100%; height: auto; }
+.plan-innen a { position: absolute; border-radius: 10px; }
+.plan-innen a:hover, .plan-innen a:focus { outline: 3px solid #ffb300; background: rgba(255,179,0,.15); }
+.zoom { margin: 8px 0; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.zoom button { font-size: 1rem; padding: 3px 12px; border: 1px solid #bbb; background: #fff;
+               border-radius: 5px; cursor: pointer; }
+.zoom span { color: var(--grau); font-size: .9rem; margin-left: 6px; }
+.linien { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.linienkarte { background: #fff; border: 1px solid var(--rand); border-left: 8px solid;
+               border-radius: 6px; padding: 10px 14px; text-decoration: none; color: inherit; }
+.linienkarte:hover { box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.linienkarte .t { font-weight: 700; }
+.linienkarte .n { color: var(--grau); font-size: .9rem; }
+.station { background: #fff; border: 1px solid var(--rand); border-left: 8px solid;
+           border-radius: 6px; padding: 12px 16px; margin: 14px 0; scroll-margin-top: 12px; }
+.station:target { box-shadow: 0 0 0 3px #ffb300; }
+.station h3 { margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.stand { font-size: .8rem; padding: 1px 8px; border-radius: 10px; background: #eee; color: #444;
+         font-weight: 400; }
+.stand.material { background: #dff3df; color: #1b5e20; }
+.frage { font-weight: 600; font-size: 1.05rem; }
+.intern { background: #fff6e0; border-left: 4px solid #f0a500; padding: 6px 10px; margin: 8px 0;
+          font-size: .95rem; }
+.intern b { color: #8a5a00; }
+.voraus { color: var(--grau); font-size: .95rem; }
+ul.dateien { list-style: none; padding: 0; margin: 8px 0 0; }
+ul.dateien li { margin: 4px 0; }
+ul.dateien a { text-decoration: none; }
+ul.dateien a:hover { text-decoration: underline; }
+.pdf::before { content: "📄 "; }
+.nb::before { content: "💻 "; }
+.lehrerpdf::before { content: "🔑 "; }
+.klein { color: var(--grau); font-size: .85rem; }
+footer { max-width: 1100px; margin: 0 auto; padding: 0 16px 30px; color: var(--grau); font-size: .85rem; }
+</style>
+</head>
+<body>
+<header><a class="titel" href="index.html">Liniennetz Numerati</a><span>Begabtenförderung Mathematik am Aldegrever-Gymnasium</span></header>
+<main>
+<p><a href="index.html">← zum Fahrplan</a></p>
+<h1><span class="badge" style="background:#00838F">L</span> Linie L</h1>
+<p class="frage">Logik</p>
+<p>Wer lügt, wer sagt die Wahrheit? Und wie beweist man etwas wirklich?</p>
+
+<h2>Stationen</h2>
+<section class="station" id="L1" style="border-left-color:#00838F">
+<h3><span class="badge" style="background:#00838F">L1</span>Ritter und Schurken<span class="stand idee">geplant</span></h3>
+<div class="frage">Auf einer Insel lügen die einen immer, die anderen nie. Wer ist wer?</div>
+<div class="voraus">Setzt voraus: nichts</div>
+
+</section>
+<section class="station" id="L2" style="border-left-color:#00838F">
+<h3><span class="badge" style="background:#00838F">L2</span>Wenn–dann<span class="stand idee">geplant</span></h3>
+<div class="frage">Vier Karten A, K, 4, 7: Welche muss man umdrehen, um eine Regel zu prüfen?</div>
+<div class="voraus">Setzt voraus: <a href="linie-l.html#L1">Ritter und Schurken (L1)</a></div>
+
+</section>
+<section class="station" id="L3" style="border-left-color:#00838F">
+<h3><span class="badge" style="background:#00838F">L3</span>Logik in Schaltungen<span class="stand idee">geplant</span></h3>
+<div class="frage">Kann man aus einem einzigen Baustein einen Rechner bauen?</div>
+<div class="voraus">Setzt voraus: <a href="linie-l.html#L1">Ritter und Schurken (L1)</a>; Binärsystem (U1)</div>
+
+</section>
+<section class="station" id="L4" style="border-left-color:#00838F">
+<h3><span class="badge" style="background:#00838F">L4</span>Wie beweist man?<span class="stand idee">geplant</span></h3>
+<div class="frage">Warum gibt es unendlich viele Primzahlen?</div>
+<div class="voraus">Setzt voraus: <a href="linie-l.html#L2">Wenn–dann (L2)</a></div>
+
+</section>
+</main>
+<footer>Numerati – Begabtenförderung Mathematik am Aldegrever-Gymnasium Soest. Material © Elmar Siepmann, alle Rechte vorbehalten; Schülerinnen und Schüler dürfen es im Unterricht und in der Förderung nutzen.</footer>
+</body>
+</html>

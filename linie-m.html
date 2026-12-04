@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linie M – Numerati</title>
+<style>
+:root { --rand: #e3e3e3; --grau: #666; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+       color: #222; background: #fafafa; line-height: 1.5; }
+header { background: #222; color: #fff; padding: 14px 20px; display: flex;
+         align-items: center; gap: 14px; flex-wrap: wrap; }
+header a { color: #fff; text-decoration: none; }
+header .titel { font-size: 1.35rem; font-weight: 700; }
+header .lehrer { background: #c62828; border-radius: 4px; padding: 2px 8px; font-size: .85rem; }
+main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { margin: .2em 0 .1em; }
+h2 { margin-top: 1.6em; }
+.badge { display: inline-block; min-width: 2.1em; padding: 2px 7px; border-radius: 6px;
+         color: #fff; font-weight: 700; text-align: center; }
+.plan { position: relative; border: 1px solid var(--rand); background: #fff;
+        overflow: auto; max-height: 82vh; }
+.plan-innen { position: relative; width: 100%; }
+.plan-innen img { display: block; width: 100%; height: auto; }
+.plan-innen a { position: absolute; border-radius: 10px; }
+.plan-innen a:hover, .plan-innen a:focus { outline: 3px solid #ffb300; background: rgba(255,179,0,.15); }
+.zoom { margin: 8px 0; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.zoom button { font-size: 1rem; padding: 3px 12px; border: 1px solid #bbb; background: #fff;
+               border-radius: 5px; cursor: pointer; }
+.zoom span { color: var(--grau); font-size: .9rem; margin-left: 6px; }
+.linien { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.linienkarte { background: #fff; border: 1px solid var(--rand); border-left: 8px solid;
+               border-radius: 6px; padding: 10px 14px; text-decoration: none; color: inherit; }
+.linienkarte:hover { box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.linienkarte .t { font-weight: 700; }
+.linienkarte .n { color: var(--grau); font-size: .9rem; }
+.station { background: #fff; border: 1px solid var(--rand); border-left: 8px solid;
+           border-radius: 6px; padding: 12px 16px; margin: 14px 0; scroll-margin-top: 12px; }
+.station:target { box-shadow: 0 0 0 3px #ffb300; }
+.station h3 { margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.stand { font-size: .8rem; padding: 1px 8px; border-radius: 10px; background: #eee; color: #444;
+         font-weight: 400; }
+.stand.material { background: #dff3df; color: #1b5e20; }
+.frage { font-weight: 600; font-size: 1.05rem; }
+.intern { background: #fff6e0; border-left: 4px solid #f0a500; padding: 6px 10px; margin: 8px 0;
+          font-size: .95rem; }
+.intern b { color: #8a5a00; }
+.voraus { color: var(--grau); font-size: .95rem; }
+ul.dateien { list-style: none; padding: 0; margin: 8px 0 0; }
+ul.dateien li { margin: 4px 0; }
+ul.dateien a { text-decoration: none; }
+ul.dateien a:hover { text-decoration: underline; }
+.pdf::before { content: "📄 "; }
+.nb::before { content: "💻 "; }
+.lehrerpdf::before { content: "🔑 "; }
+.klein { color: var(--grau); font-size: .85rem; }
+footer { max-width: 1100px; margin: 0 auto; padding: 0 16px 30px; color: var(--grau); font-size: .85rem; }
+</style>
+</head>
+<body>
+<header><a class="titel" href="index.html">Liniennetz Numerati</a><span>Begabtenförderung Mathematik am Aldegrever-Gymnasium</span></header>
+<main>
+<p><a href="index.html">← zum Fahrplan</a></p>
+<h1><span class="badge" style="background:#C62828">M</span> Linie M</h1>
+<p class="frage">Vom Pappquadrat zum Quantenteilchen</p>
+<p>Kann man mit einem Stück Pappe herausfinden, wie die kleinsten Teilchen der Welt funktionieren? Auf dieser Linie geht das. Du beginnst mit einer Knobelfrage zu einem Quadrat. Von Station zu Station entdeckst du mehr: wie man Drehungen in Zahlen packt, wie man mit einer Taschenlampe und einer Sonnenbrille die Quantenphysik ausprobiert und warum ein Elektron sich zweimal drehen muss, bis es wieder aussieht wie vorher. Du brauchst dafür nichts, was du nicht schon aus dem Unterricht kennst.</p>
+<ul class="dateien"><li><a class="pdf" href="pdf/Linie-M-Schueler.pdf" target="_blank">Linie M für Schüler (2 Seiten)</a></li></ul>
+<h2>Stationen</h2>
+<section class="station" id="M1" style="border-left-color:#C62828">
+<h3><span class="badge" style="background:#C62828">M1</span>Symmetrien des Quadrats<span class="stand material">Material vorhanden</span></h3>
+<div class="frage">Auf wie viele Arten passt ein Quadrat in seinen Rahmen?</div>
+<p>Du bastelst ein Kärtchen und probierst. Dann führst du zwei Bewegungen nacheinander aus und merkst: Hier kommt es auf die Reihenfolge an, anders als beim Plus- und Malrechnen.</p>
+<div class="voraus">Setzt voraus: nichts; LE 4: Achsenspiegelung, Winkel messen, negative Zahlen</div>
+<ul class="dateien"><li><a class="pdf" href="pdf/LE1-Bewegungen-des-Quadrats.pdf" target="_blank">LE 1: Wie viele Arten gibt es, ein Quadrat hinzulegen?</a></li><li><a class="pdf" href="pdf/LE2-Muster-und-Symmetrien.pdf" target="_blank">LE 2: Muster und ihre Symmetrien</a></li><li><a class="pdf" href="pdf/LE3-Gleich-gebaut.pdf" target="_blank">LE 3: Gleich gebaut oder nicht?</a></li></ul>
+</section>
+<section class="station" id="M2" style="border-left-color:#C62828">
+<h3><span class="badge" style="background:#C62828">M2</span>Abbildungen und Matrizen<span class="stand material">Material vorhanden</span></h3>
+<div class="frage">Kann man eine Drehung in vier Zahlen packen?</div>
+<p>Ja, in eine kleine Zahlentabelle. Mit diesen Tabellen kannst du Bewegungen hintereinander ausführen, ohne zu zeichnen: Du rechnest einfach. Genau so dreht jedes Computerspiel seine Figuren.</p>
+<div class="voraus">Setzt voraus: <a href="linie-m.html#M1">Symmetrien des Quadrats (M1)</a>; negative Zahlen</div>
+<ul class="dateien"><li><a class="pdf" href="pdf/LE1-Bewegungen-in-Zahlen.pdf" target="_blank">LE 1: Bewegungen in Zahlen</a></li></ul>
+</section>
+<section class="station" id="M3" style="border-left-color:#C62828">
+<h3><span class="badge" style="background:#C62828">M3</span>Länge, Winkel, Kreis<span class="stand gliederung">im Bau</span></h3>
+<div class="frage">Wie weit ist es von hier nach dort, ganz ohne Lineal?</div>
+<p>Du berechnest Abstände und Winkel nur aus Koordinaten. Danach kannst du eine Figur um jeden beliebigen Winkel drehen.</p>
+<div class="voraus">Setzt voraus: <a href="linie-m.html#M2">Abbildungen und Matrizen (M2)</a>; Pythagoras, Wurzeln</div>
+
+</section>
+<section class="station" id="M4" style="border-left-color:#C62828">
+<h3><span class="badge" style="background:#C62828">M4</span>Kegelschnitte<span class="stand gliederung">im Bau</span></h3>
+<div class="frage">Wie bekommt man eine schiefe Ellipse wieder gerade?</div>
+<p>Planeten laufen auf Ellipsen, und eine Ellipse ist ein plattgedrückter Kreis. Du suchst bei einer schief liegenden Ellipse die Richtungen, die beim Plattdrücken nicht verdreht werden.</p>
+<div class="voraus">Setzt voraus: <a href="linie-m.html#M3">Länge, Winkel, Kreis (M3)</a>; quadratische Ergänzung</div>
+
+</section>
+<section class="station" id="M5" style="border-left-color:#C62828">
+<h3><span class="badge" style="background:#C62828">M5</span>Komplexe Zahlen<span class="stand gliederung">im Bau</span></h3>
+<div class="frage">Gibt es eine Zahl, die mit sich selbst malgenommen −1 ergibt?</div>
+<p>Im Unterricht lernst du: Das geht nicht. Wenn man Malnehmen aber als Drehen versteht, gibt es so eine Zahl doch. Sie ist eine alte Bekannte aus Station 1.</p>
+<div class="voraus">Setzt voraus: <a href="linie-m.html#M2">Abbildungen und Matrizen (M2)</a></div>
+
+</section>
+<section class="station" id="M6" style="border-left-color:#C62828">
+<h3><span class="badge" style="background:#C62828">M6</span>Polarisation von Licht<span class="stand gliederung">im Bau</span></h3>
+<div class="frage">Wie kann ein zusätzlicher Filter mehr Licht durchlassen?</div>
+<p>Zwei Polarisationsfilter quer übereinander: alles dunkel. Schiebst du einen dritten schräg dazwischen, wird es wieder hell. Du probierst das aus und misst mit dem Lichtsensor deines Handys.</p>
+<div class="voraus">Setzt voraus: <a href="linie-m.html#M3">Länge, Winkel, Kreis (M3)</a></div>
+
+</section>
+<section class="station" id="M7" style="border-left-color:#C62828">
+<h3><span class="badge" style="background:#C62828">M7</span>Spin ½<span class="stand gliederung">im Bau</span></h3>
+<div class="frage">Warum muss sich ein Elektron zweimal drehen?</div>
+<p>Ein Elektron ist erst nach zwei vollen Umdrehungen wieder genau wie vorher. Mit dem, was du an den Stationen davor gelernt hast, kannst du es erklären.</p>
+<div class="voraus">Setzt voraus: <a href="linie-m.html#M4">Kegelschnitte (M4)</a>; <a href="linie-m.html#M5">Komplexe Zahlen (M5)</a>; <a href="linie-m.html#M6">Polarisation von Licht (M6)</a></div>
+
+</section>
+<section class="station" id="M8" style="border-left-color:#C62828">
+<h3><span class="badge" style="background:#C62828">M8</span>Quantencomputer<span class="stand idee">geplant</span></h3>
+<div class="frage">Wie rechnet ein Computer mit Quantenteilchen?</div>
+<p>Die Rechenschritte eines Quantencomputers sind Spiegelungen wie die deines Quadrats.</p>
+<div class="voraus">Setzt voraus: <a href="linie-m.html#M7">Spin ½ (M7)</a>; für den Ausblick R5</div>
+
+</section>
+</main>
+<footer>Numerati – Begabtenförderung Mathematik am Aldegrever-Gymnasium Soest. Material © Elmar Siepmann, alle Rechte vorbehalten; Schülerinnen und Schüler dürfen es im Unterricht und in der Förderung nutzen.</footer>
+</body>
+</html>

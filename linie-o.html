@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linie O – Numerati</title>
+<style>
+:root { --rand: #e3e3e3; --grau: #666; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+       color: #222; background: #fafafa; line-height: 1.5; }
+header { background: #222; color: #fff; padding: 14px 20px; display: flex;
+         align-items: center; gap: 14px; flex-wrap: wrap; }
+header a { color: #fff; text-decoration: none; }
+header .titel { font-size: 1.35rem; font-weight: 700; }
+header .lehrer { background: #c62828; border-radius: 4px; padding: 2px 8px; font-size: .85rem; }
+main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { margin: .2em 0 .1em; }
+h2 { margin-top: 1.6em; }
+.badge { display: inline-block; min-width: 2.1em; padding: 2px 7px; border-radius: 6px;
+         color: #fff; font-weight: 700; text-align: center; }
+.plan { position: relative; border: 1px solid var(--rand); background: #fff;
+        overflow: auto; max-height: 82vh; }
+.plan-innen { position: relative; width: 100%; }
+.plan-innen img { display: block; width: 100%; height: auto; }
+.plan-innen a { position: absolute; border-radius: 10px; }
+.plan-innen a:hover, .plan-innen a:focus { outline: 3px solid #ffb300; background: rgba(255,179,0,.15); }
+.zoom { margin: 8px 0; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.zoom button { font-size: 1rem; padding: 3px 12px; border: 1px solid #bbb; background: #fff;
+               border-radius: 5px; cursor: pointer; }
+.zoom span { color: var(--grau); font-size: .9rem; margin-left: 6px; }
+.linien { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.linienkarte { background: #fff; border: 1px solid var(--rand); border-left: 8px solid;
+               border-radius: 6px; padding: 10px 14px; text-decoration: none; color: inherit; }
+.linienkarte:hover { box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.linienkarte .t { font-weight: 700; }
+.linienkarte .n { color: var(--grau); font-size: .9rem; }
+.station { background: #fff; border: 1px solid var(--rand); border-left: 8px solid;
+           border-radius: 6px; padding: 12px 16px; margin: 14px 0; scroll-margin-top: 12px; }
+.station:target { box-shadow: 0 0 0 3px #ffb300; }
+.station h3 { margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.stand { font-size: .8rem; padding: 1px 8px; border-radius: 10px; background: #eee; color: #444;
+         font-weight: 400; }
+.stand.material { background: #dff3df; color: #1b5e20; }
+.frage { font-weight: 600; font-size: 1.05rem; }
+.intern { background: #fff6e0; border-left: 4px solid #f0a500; padding: 6px 10px; margin: 8px 0;
+          font-size: .95rem; }
+.intern b { color: #8a5a00; }
+.voraus { color: var(--grau); font-size: .95rem; }
+ul.dateien { list-style: none; padding: 0; margin: 8px 0 0; }
+ul.dateien li { margin: 4px 0; }
+ul.dateien a { text-decoration: none; }
+ul.dateien a:hover { text-decoration: underline; }
+.pdf::before { content: "📄 "; }
+.nb::before { content: "💻 "; }
+.lehrerpdf::before { content: "🔑 "; }
+.klein { color: var(--grau); font-size: .85rem; }
+footer { max-width: 1100px; margin: 0 auto; padding: 0 16px 30px; color: var(--grau); font-size: .85rem; }
+</style>
+</head>
+<body>
+<header><a class="titel" href="index.html">Liniennetz Numerati</a><span>Begabtenförderung Mathematik am Aldegrever-Gymnasium</span></header>
+<main>
+<p><a href="index.html">← zum Fahrplan</a></p>
+<h1><span class="badge" style="background:#1F4FA3">O</span> Linie O</h1>
+<p class="frage">Oberstufe: von Matrizen bis zur Quantenmechanik</p>
+<p>Für die Oberstufe: Matrizen, komplexe Zahlen, Taylorreihen und Differentialgleichungen, und am Ende die Quantenmechanik.</p>
+
+<h2>Stationen</h2>
+<section class="station" id="O1" style="border-left-color:#1F4FA3">
+<h3><span class="badge" style="background:#1F4FA3">O1</span>Matrizen und Drehungen<span class="stand idee">geplant</span></h3>
+<div class="voraus">Setzt voraus: Oberstufe (Einstieg)</div>
+
+</section>
+<section class="station" id="O3" style="border-left-color:#1F4FA3">
+<h3><span class="badge" style="background:#1F4FA3">O3</span>Komplexe Zahlen<span class="stand idee">geplant</span></h3>
+<div class="voraus">Setzt voraus: Oberstufe</div>
+
+</section>
+<section class="station" id="O4" style="border-left-color:#1F4FA3">
+<h3><span class="badge" style="background:#1F4FA3">O4</span>Taylorreihen<span class="stand idee">geplant</span></h3>
+<div class="voraus">Setzt voraus: Ableitungen (EF/Q1)</div>
+
+</section>
+<section class="station" id="O5" style="border-left-color:#1F4FA3">
+<h3><span class="badge" style="background:#1F4FA3">O5</span>Die Euler&#x27;sche Formel<span class="stand idee">geplant</span></h3>
+<div class="voraus">Setzt voraus: <a href="linie-o.html#O3">Komplexe Zahlen (O3)</a>; <a href="linie-o.html#O4">Taylorreihen (O4)</a></div>
+
+</section>
+<section class="station" id="O2" style="border-left-color:#1F4FA3">
+<h3><span class="badge" style="background:#1F4FA3">O2</span>Matrixgruppen und Relativität<span class="stand idee">geplant</span></h3>
+<div class="voraus">Setzt voraus: <a href="linie-o.html#O1">Matrizen und Drehungen (O1)</a>; <a href="linie-o.html#O5">Die Euler&#x27;sche Formel (O5)</a></div>
+
+</section>
+<section class="station" id="O6" style="border-left-color:#1F4FA3">
+<h3><span class="badge" style="background:#1F4FA3">O6</span>Skalarprodukt und Orthonormalbasen<span class="stand idee">geplant</span></h3>
+<div class="voraus">Setzt voraus: <a href="linie-o.html#O1">Matrizen und Drehungen (O1)</a>; für Fourier Integrale</div>
+
+</section>
+<section class="station" id="O7" style="border-left-color:#1F4FA3">
+<h3><span class="badge" style="background:#1F4FA3">O7</span>Eigenwerte und hermitesche Matrizen<span class="stand idee">geplant</span></h3>
+<div class="voraus">Setzt voraus: <a href="linie-o.html#O1">Matrizen und Drehungen (O1)</a>; <a href="linie-o.html#O3">Komplexe Zahlen (O3)</a></div>
+
+</section>
+<section class="station" id="O8" style="border-left-color:#1F4FA3">
+<h3><span class="badge" style="background:#1F4FA3">O8</span>Differentialgleichungen<span class="stand idee">geplant</span></h3>
+<div class="voraus">Setzt voraus: <a href="linie-o.html#O5">Die Euler&#x27;sche Formel (O5)</a></div>
+
+</section>
+<section class="station" id="O9" style="border-left-color:#1F4FA3">
+<h3><span class="badge" style="background:#1F4FA3">O9</span>Quantenmechanik I<span class="stand idee">geplant</span></h3>
+<div class="voraus">Setzt voraus: <a href="linie-o.html#O5">Die Euler&#x27;sche Formel (O5)</a>; <a href="linie-o.html#O8">Differentialgleichungen (O8)</a></div>
+
+</section>
+<section class="station" id="O10" style="border-left-color:#1F4FA3">
+<h3><span class="badge" style="background:#1F4FA3">O10</span>Drehimpuls<span class="stand material">Material vorhanden</span></h3>
+<div class="frage">Warum kann sich ein Teilchen nur in bestimmten Stufen drehen?</div>
+<div class="voraus">Setzt voraus: <a href="linie-o.html#O9">Quantenmechanik I (O9)</a>; Kreuzprodukt, partielle Ableitungen; für LE 6: O1</div>
+<ul class="dateien"><li><a class="pdf" href="pdf/LE1-Klassischer-Drehimpuls.pdf" target="_blank">LE 1: Klassischer Drehimpuls</a></li><li><a class="pdf" href="pdf/LE2-Drehimpulsoperator.pdf" target="_blank">LE 2: Der Drehimpulsoperator</a></li><li><a class="pdf" href="pdf/LE3-Quantisierung-Lz.pdf" target="_blank">LE 3: Quantisierung von L_z</a></li><li><a class="pdf" href="pdf/LE4-Laplace-Ebene.pdf" target="_blank">LE 4: Der Laplace-Operator in der Ebene</a></li></ul>
+</section>
+<section class="station" id="O11" style="border-left-color:#1F4FA3">
+<h3><span class="badge" style="background:#1F4FA3">O11</span>Grundlagen der Quantenmechanik<span class="stand idee">geplant</span></h3>
+<div class="voraus">Setzt voraus: O10 mit LE 6; <a href="linie-o.html#O7">Eigenwerte und hermitesche Matrizen (O7)</a></div>
+
+</section>
+</main>
+<footer>Numerati – Begabtenförderung Mathematik am Aldegrever-Gymnasium Soest. Material © Elmar Siepmann, alle Rechte vorbehalten; Schülerinnen und Schüler dürfen es im Unterricht und in der Förderung nutzen.</footer>
+</body>
+</html>

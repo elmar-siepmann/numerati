@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liniennetz Numerati</title>
+<style>
+:root { --rand: #e3e3e3; --grau: #666; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+       color: #222; background: #fafafa; line-height: 1.5; }
+header { background: #222; color: #fff; padding: 14px 20px; display: flex;
+         align-items: center; gap: 14px; flex-wrap: wrap; }
+header a { color: #fff; text-decoration: none; }
+header .titel { font-size: 1.35rem; font-weight: 700; }
+header .lehrer { background: #c62828; border-radius: 4px; padding: 2px 8px; font-size: .85rem; }
+main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { margin: .2em 0 .1em; }
+h2 { margin-top: 1.6em; }
+.badge { display: inline-block; min-width: 2.1em; padding: 2px 7px; border-radius: 6px;
+         color: #fff; font-weight: 700; text-align: center; }
+.plan { position: relative; border: 1px solid var(--rand); background: #fff;
+        overflow: auto; max-height: 82vh; }
+.plan-innen { position: relative; width: 100%; }
+.plan-innen img { display: block; width: 100%; height: auto; }
+.plan-innen a { position: absolute; border-radius: 10px; }
+.plan-innen a:hover, .plan-innen a:focus { outline: 3px solid #ffb300; background: rgba(255,179,0,.15); }
+.zoom { margin: 8px 0; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.zoom button { font-size: 1rem; padding: 3px 12px; border: 1px solid #bbb; background: #fff;
+               border-radius: 5px; cursor: pointer; }
+.zoom span { color: var(--grau); font-size: .9rem; margin-left: 6px; }
+.linien { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.linienkarte { background: #fff; border: 1px solid var(--rand); border-left: 8px solid;
+               border-radius: 6px; padding: 10px 14px; text-decoration: none; color: inherit; }
+.linienkarte:hover { box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.linienkarte .t { font-weight: 700; }
+.linienkarte .n { color: var(--grau); font-size: .9rem; }
+.station { background: #fff; border: 1px solid var(--rand); border-left: 8px solid;
+           border-radius: 6px; padding: 12px 16px; margin: 14px 0; scroll-margin-top: 12px; }
+.station:target { box-shadow: 0 0 0 3px #ffb300; }
+.station h3 { margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.stand { font-size: .8rem; padding: 1px 8px; border-radius: 10px; background: #eee; color: #444;
+         font-weight: 400; }
+.stand.material { background: #dff3df; color: #1b5e20; }
+.frage { font-weight: 600; font-size: 1.05rem; }
+.intern { background: #fff6e0; border-left: 4px solid #f0a500; padding: 6px 10px; margin: 8px 0;
+          font-size: .95rem; }
+.intern b { color: #8a5a00; }
+.voraus { color: var(--grau); font-size: .95rem; }
+ul.dateien { list-style: none; padding: 0; margin: 8px 0 0; }
+ul.dateien li { margin: 4px 0; }
+ul.dateien a { text-decoration: none; }
+ul.dateien a:hover { text-decoration: underline; }
+.pdf::before { content: "📄 "; }
+.nb::before { content: "💻 "; }
+.lehrerpdf::before { content: "🔑 "; }
+.klein { color: var(--grau); font-size: .85rem; }
+footer { max-width: 1100px; margin: 0 auto; padding: 0 16px 30px; color: var(--grau); font-size: .85rem; }
+</style>
+</head>
+<body>
+<header><a class="titel" href="index.html">Liniennetz Numerati</a><span>Begabtenförderung Mathematik am Aldegrever-Gymnasium</span></header>
+<main>
+<h1>Wohin willst du fahren?</h1>
+<p>Jede Linie ist ein Themengebiet, jede Station ein Modul. Steig an einer START-Station ein oder dort, wo dein Wissen reicht. Klick auf eine Station oder ein Liniensymbol, dann siehst du, worum es geht und welches Material es gibt.</p>
+<div class="zoom"><button id="minus">−</button><button id="plus">+</button><button id="ganz">ganzer Plan</button><span>Zum Vergrößern + drücken, dann verschieben.</span></div>
+<div class="plan"><div class="plan-innen" id="plan-innen"><img src="fahrplan.svg" alt="Liniennetz Numerati">
+<a href="linie-m.html#M1" title="M1 Symmetrien des Quadrats" aria-label="M1 Symmetrien des Quadrats" style="left:22.304%;top:50.654%;width:8.226%;height:8.141%"></a>
+<a href="linie-m.html#M2" title="M2 Abbildungen und Matrizen" aria-label="M2 Abbildungen und Matrizen" style="left:35.108%;top:47.173%;width:4.637%;height:7.762%"></a>
+<a href="linie-m.html#M3" title="M3 Länge, Winkel, Kreis" aria-label="M3 Länge, Winkel, Kreis" style="left:43.251%;top:47.886%;width:5.173%;height:7.048%"></a>
+<a href="linie-m.html#M4" title="M4 Kegelschnitte" aria-label="M4 Kegelschnitte" style="left:51.922%;top:49.022%;width:4.654%;height:5.913%"></a>
+<a href="linie-m.html#M5" title="M5 Komplexe Zahlen" aria-label="M5 Komplexe Zahlen" style="left:60.967%;top:47.886%;width:3.383%;height:7.048%"></a>
+<a href="linie-m.html#M6" title="M6 Polarisation von Licht" aria-label="M6 Polarisation von Licht" style="left:69.046%;top:48.600%;width:4.047%;height:7.167%"></a>
+<a href="linie-m.html#M7" title="M7 Spin ½" aria-label="M7 Spin ½" style="left:77.965%;top:49.735%;width:3.028%;height:6.032%"></a>
+<a href="linie-m.html#M8" title="M8 Quantencomputer" aria-label="M8 Quantencomputer" style="left:82.053%;top:70.511%;width:3.262%;height:7.774%"></a>
+<a href="linie-o.html#O1" title="O1 Matrizen und Drehungen" aria-label="O1 Matrizen und Drehungen" style="left:11.559%;top:12.684%;width:4.637%;height:7.411%"></a>
+<a href="linie-o.html#O3" title="O3 Komplexe Zahlen" aria-label="O3 Komplexe Zahlen" style="left:20.597%;top:12.928%;width:3.383%;height:7.167%"></a>
+<a href="linie-o.html#O4" title="O4 Taylorreihen" aria-label="O4 Taylorreihen" style="left:29.184%;top:12.928%;width:3.028%;height:7.167%"></a>
+<a href="linie-o.html#O5" title="O5 Die Euler&#x27;sche Formel" aria-label="O5 Die Euler&#x27;sche Formel" style="left:37.358%;top:12.928%;width:3.501%;height:7.167%"></a>
+<a href="linie-o.html#O2" title="O2 Matrixgruppen und Relativität" aria-label="O2 Matrixgruppen und Relativität" style="left:31.395%;top:22.949%;width:5.336%;height:7.298%"></a>
+<a href="linie-o.html#O6" title="O6 Skalarprodukt und Orthonormalbasen" aria-label="O6 Skalarprodukt und Orthonormalbasen" style="left:44.992%;top:12.928%;width:5.056%;height:7.167%"></a>
+<a href="linie-o.html#O7" title="O7 Eigenwerte und hermitesche Matrizen" aria-label="O7 Eigenwerte und hermitesche Matrizen" style="left:54.038%;top:14.063%;width:3.784%;height:6.032%"></a>
+<a href="linie-o.html#O8" title="O8 Differentialgleichungen" aria-label="O8 Differentialgleichungen" style="left:62.283%;top:12.684%;width:4.116%;height:7.411%"></a>
+<a href="linie-o.html#O9" title="O9 Quantenmechanik I" aria-label="O9 Quantenmechanik I" style="left:71.119%;top:12.928%;width:3.264%;height:7.167%"></a>
+<a href="linie-o.html#O10" title="O10 Drehimpuls" aria-label="O10 Drehimpuls" style="left:79.201%;top:14.063%;width:3.920%;height:6.032%"></a>
+<a href="linie-o.html#O11" title="O11 Grundlagen der Quantenmechanik" aria-label="O11 Grundlagen der Quantenmechanik" style="left:88.057%;top:12.928%;width:3.028%;height:7.167%"></a>
+<a href="linie-s.html#S1" title="S1 Folgen" aria-label="S1 Folgen" style="left:42.641%;top:22.949%;width:3.028%;height:5.919%"></a>
+<a href="linie-s.html#S2" title="S2 Bewegung analysieren" aria-label="S2 Bewegung analysieren" style="left:47.731%;top:22.949%;width:3.782%;height:7.298%"></a>
+<a href="linie-s.html#S3" title="S3 Newton und Kraftgesetze" aria-label="S3 Newton und Kraftgesetze" style="left:53.574%;top:22.949%;width:3.028%;height:5.919%"></a>
+<a href="linie-s.html#S4" title="S4 Simulieren" aria-label="S4 Simulieren" style="left:58.755%;top:22.949%;width:3.601%;height:5.919%"></a>
+<a href="linie-s.html#S5" title="S5 Werkzeuge: die Schwingungsdauer" aria-label="S5 Werkzeuge: die Schwingungsdauer" style="left:64.136%;top:22.949%;width:3.772%;height:7.298%"></a>
+<a href="linie-s.html#S6" title="S6 Projekte" aria-label="S6 Projekte" style="left:69.740%;top:22.949%;width:3.497%;height:7.298%"></a>
+<a href="linie-st.html#A" title="A Quadratische Funktionen und Wurzeln" aria-label="A Quadratische Funktionen und Wurzeln" style="left:50.293%;top:60.999%;width:4.547%;height:7.298%"></a>
+<a href="linie-st.html#B" title="B Trigonometrie" aria-label="B Trigonometrie" style="left:56.939%;top:60.999%;width:3.028%;height:7.298%"></a>
+<a href="linie-st.html#C" title="C Exponentialfunktion" aria-label="C Exponentialfunktion" style="left:62.164%;top:60.999%;width:4.354%;height:7.298%"></a>
+<a href="linie-st.html#D" title="D Kreis und Körper" aria-label="D Kreis und Körper" style="left:68.570%;top:60.999%;width:3.315%;height:7.298%"></a>
+<a href="linie-st.html#E" title="E Bedingte Wahrscheinlichkeit" aria-label="E Bedingte Wahrscheinlichkeit" style="left:73.364%;top:60.999%;width:5.502%;height:7.298%"></a>
+<a href="linie-r.html#R1" title="R1 Rechnen mit Resten" aria-label="R1 Rechnen mit Resten" style="left:27.502%;top:61.680%;width:6.564%;height:5.978%"></a>
+<a href="linie-r.html#R2" title="R2 Geheimschriften" aria-label="R2 Geheimschriften" style="left:37.595%;top:70.511%;width:3.028%;height:7.298%"></a>
+<a href="linie-r.html#R3" title="R3 Der euklidische Algorithmus" aria-label="R3 Der euklidische Algorithmus" style="left:47.687%;top:70.511%;width:3.028%;height:5.919%"></a>
+<a href="linie-r.html#R4" title="R4 Potenzen modulo n" aria-label="R4 Potenzen modulo n" style="left:57.609%;top:70.511%;width:3.370%;height:7.321%"></a>
+<a href="linie-r.html#R5" title="R5 Schlüsseltausch und RSA" aria-label="R5 Schlüsseltausch und RSA" style="left:67.872%;top:70.511%;width:3.028%;height:5.919%"></a>
+<a href="linie-f.html#F1" title="F1 Fehlerkorrektur" aria-label="F1 Fehlerkorrektur" style="left:35.913%;top:63.377%;width:6.604%;height:4.281%"></a>
+<a href="linie-f.html#F2" title="F2 Codes als Matrizen" aria-label="F2 Codes als Matrizen" style="left:35.913%;top:57.432%;width:6.992%;height:4.281%"></a>
+<a href="linie-z.html#Z1" title="Z1 Periodische Dezimalbrüche" aria-label="Z1 Periodische Dezimalbrüche" style="left:21.983%;top:75.268%;width:8.547%;height:4.281%"></a>
+<a href="linie-z.html#Z2" title="Z2 Chinesischer Restsatz" aria-label="Z2 Chinesischer Restsatz" style="left:36.983%;top:82.402%;width:4.252%;height:7.298%"></a>
+<a href="linie-z.html#Z3" title="Z3 Kettenbrüche" aria-label="Z3 Kettenbrüche" style="left:47.687%;top:82.402%;width:3.028%;height:7.298%"></a>
+<a href="linie-z.html#Z4" title="Z4 Endliche Geometrie" aria-label="Z4 Endliche Geometrie" style="left:57.529%;top:82.402%;width:3.528%;height:7.298%"></a>
+<a href="linie-l.html#L1" title="L1 Ritter und Schurken" aria-label="L1 Ritter und Schurken" style="left:5.635%;top:87.158%;width:7.026%;height:4.281%"></a>
+<a href="linie-l.html#L2" title="L2 Wenn–dann" aria-label="L2 Wenn–dann" style="left:5.635%;top:77.646%;width:7.565%;height:4.281%"></a>
+<a href="linie-l.html#L3" title="L3 Logik in Schaltungen" aria-label="L3 Logik in Schaltungen" style="left:10.077%;top:53.302%;width:4.238%;height:6.032%"></a>
+<a href="linie-l.html#L4" title="L4 Wie beweist man?" aria-label="L4 Wie beweist man?" style="left:5.635%;top:34.839%;width:7.660%;height:4.281%"></a>
+<a href="linie-u.html#U1" title="U1 Mengen und Teilmengen" aria-label="U1 Mengen und Teilmengen" style="left:15.728%;top:63.377%;width:7.243%;height:5.800%"></a>
+<a href="linie-u.html#U2" title="U2 Gleich viele?" aria-label="U2 Gleich viele?" style="left:15.728%;top:51.486%;width:7.783%;height:4.281%"></a>
+<a href="linie-u.html#U3" title="U3 Hilberts Hotel" aria-label="U3 Hilberts Hotel" style="left:15.728%;top:39.596%;width:6.180%;height:4.281%"></a>
+<a href="linie-u.html#U4" title="U4 Gleich ist nicht gleich" aria-label="U4 Gleich ist nicht gleich" style="left:21.126%;top:57.541%;width:4.008%;height:10.116%"></a>
+<a href="linie-k.html#K1" title="K1 Zählen ohne zu zählen" aria-label="K1 Zählen ohne zu zählen" style="left:77.965%;top:34.839%;width:3.028%;height:5.919%"></a>
+<a href="linie-k.html#K2" title="K2 Das Pascal-Dreieck" aria-label="K2 Das Pascal-Dreieck" style="left:69.554%;top:34.839%;width:3.028%;height:7.298%"></a>
+<a href="linie-k.html#K3" title="K3 Zählen mit Rekursion" aria-label="K3 Zählen mit Rekursion" style="left:60.962%;top:33.332%;width:3.391%;height:5.788%"></a>
+<a href="linie-k.html#K4" title="K4 Klammern und Bergketten" aria-label="K4 Klammern und Bergketten" style="left:52.733%;top:31.953%;width:3.028%;height:7.167%"></a>
+<a href="linie-k.html#K5" title="K5 Ein- und Ausschließen" aria-label="K5 Ein- und Ausschließen" style="left:43.655%;top:31.953%;width:4.366%;height:7.167%"></a>
+<a href="linie-k.html#K6" title="K6 Zählen mit Symmetrie" aria-label="K6 Zählen mit Symmetrie" style="left:35.540%;top:31.709%;width:3.774%;height:7.411%"></a>
+<a href="linie-k.html#K7" title="K7 Graphen" aria-label="K7 Graphen" style="left:86.375%;top:34.839%;width:3.028%;height:5.919%"></a>
+<a href="linie-k.html#K8" title="K8 Paradoxe Wahrscheinlichkeiten" aria-label="K8 Paradoxe Wahrscheinlichkeiten" style="left:80.708%;top:23.630%;width:4.272%;height:7.167%"></a>
+<a href="linie-k.html#K9" title="K9 Zählen erklärt die Entropie" aria-label="K9 Zählen erklärt die Entropie" style="left:89.739%;top:24.765%;width:3.028%;height:6.032%"></a>
+<a href="linie-mx.html" title="Expresslinie MX" aria-label="Expresslinie MX" style="left:17.931%;top:44.619%;width:7.814%;height:4.267%"></a>
+<a href="linie-o.html" title="Linie O" aria-label="Linie O" style="left:7.738%;top:16.409%;width:2.187%;height:3.092%"></a>
+<a href="linie-m.html" title="Linie M" aria-label="Linie M" style="left:83.011%;top:52.081%;width:2.187%;height:3.092%"></a>
+<a href="linie-r.html" title="Linie R" aria-label="Linie R" style="left:86.375%;top:71.106%;width:2.187%;height:3.092%"></a>
+<a href="linie-z.html" title="Linie Z" aria-label="Linie Z" style="left:62.826%;top:82.996%;width:2.187%;height:3.092%"></a>
+<a href="linie-k.html" title="Linie K" aria-label="Linie K" style="left:91.421%;top:35.434%;width:2.187%;height:3.092%"></a>
+<a href="linie-u.html" title="Linie U" aria-label="Linie U" style="left:16.148%;top:33.650%;width:2.187%;height:3.092%"></a>
+<a href="linie-l.html" title="Linie L" aria-label="Linie L" style="left:6.056%;top:93.698%;width:2.187%;height:3.092%"></a>
+<a href="linie-f.html" title="Linie F" aria-label="Linie F" style="left:44.575%;top:63.971%;width:2.187%;height:3.092%"></a>
+<a href="linie-st.html" title="Shorttrack" aria-label="Shorttrack" style="left:78.469%;top:61.593%;width:3.364%;height:3.092%"></a>
+<a href="linie-s.html" title="Linie S" aria-label="Linie S" style="left:75.021%;top:23.543%;width:2.187%;height:3.092%"></a>
+</div></div>
+<h2>Alle Linien</h2><div class="linien">
+<a class="linienkarte" style="border-left-color:#C62828" href="linie-m.html"><span class="badge" style="background:#C62828">M</span> <span class="t">Linie M</span><div>Vom Pappquadrat zum Quantenteilchen</div><div class="n">8 Stationen, davon 2 mit Material</div></a>
+<a class="linienkarte" style="border-left-color:#0288D1" href="linie-mx.html"><span class="badge" style="background:#0288D1">MX</span> <span class="t">Expresslinie MX</span><div>Mit Matrizen schneller ans Ziel (ab Klasse 9)</div><div class="n">5 Stationen, davon 2 mit Material</div></a>
+<a class="linienkarte" style="border-left-color:#1F4FA3" href="linie-o.html"><span class="badge" style="background:#1F4FA3">O</span> <span class="t">Linie O</span><div>Oberstufe: von Matrizen bis zur Quantenmechanik</div><div class="n">11 Stationen, davon 1 mit Material</div></a>
+<a class="linienkarte" style="border-left-color:#827717" href="linie-s.html"><span class="badge" style="background:#827717">S</span> <span class="t">Linie S</span><div>Bewegung und Simulation</div><div class="n">6 Stationen, davon 6 mit Material</div></a>
+<a class="linienkarte" style="border-left-color:#707070" href="linie-st.html"><span class="badge" style="background:#707070">ST</span> <span class="t">Shorttrack</span><div>Der Stoff bis Klasse 10 im Schnelldurchgang</div><div class="n">5 Stationen, davon 1 mit Material</div></a>
+<a class="linienkarte" style="border-left-color:#2E8B3A" href="linie-r.html"><span class="badge" style="background:#2E8B3A">R</span> <span class="t">Linie R</span><div>Reste und Kryptographie</div><div class="n">5 Stationen, davon 0 mit Material</div></a>
+<a class="linienkarte" style="border-left-color:#EF8A00" href="linie-f.html"><span class="badge" style="background:#EF8A00">F</span> <span class="t">Linie F</span><div>Fehler erkennen und korrigieren</div><div class="n">2 Stationen, davon 0 mit Material</div></a>
+<a class="linienkarte" style="border-left-color:#7B3FA0" href="linie-z.html"><span class="badge" style="background:#7B3FA0">Z</span> <span class="t">Linie Z</span><div>Zahlentheorie</div><div class="n">4 Stationen, davon 0 mit Material</div></a>
+<a class="linienkarte" style="border-left-color:#00838F" href="linie-l.html"><span class="badge" style="background:#00838F">L</span> <span class="t">Linie L</span><div>Logik</div><div class="n">4 Stationen, davon 0 mit Material</div></a>
+<a class="linienkarte" style="border-left-color:#8D5A2B" href="linie-u.html"><span class="badge" style="background:#8D5A2B">U</span> <span class="t">Linie U</span><div>Mengen und Unendlichkeit</div><div class="n">4 Stationen, davon 0 mit Material</div></a>
+<a class="linienkarte" style="border-left-color:#C2185B" href="linie-k.html"><span class="badge" style="background:#C2185B">K</span> <span class="t">Linie K</span><div>Kombinatorik</div><div class="n">9 Stationen, davon 0 mit Material</div></a>
+</div>
+<h2>Zum Herunterladen</h2><ul class="dateien"><li><a class="pdf" href="pdf/Liniennetz-A0.pdf" target="_blank">Fahrplan als PDF (A0)</a></li></ul>
+</main>
+<footer>Numerati – Begabtenförderung Mathematik am Aldegrever-Gymnasium Soest. Material © Elmar Siepmann, alle Rechte vorbehalten; Schülerinnen und Schüler dürfen es im Unterricht und in der Förderung nutzen.</footer>
+
+<script>
+(function () {
+  var innen = document.getElementById('plan-innen'), z = 1;
+  function setze(n) { z = Math.max(1, Math.min(4, n)); innen.style.width = (100 * z) + '%'; }
+  document.getElementById('plus').onclick = function () { setze(z * 1.5); };
+  document.getElementById('minus').onclick = function () { setze(z / 1.5); };
+  document.getElementById('ganz').onclick = function () { setze(1); };
+})();
+</script>
+</body>
+</html>
